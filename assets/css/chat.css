@@ -1,0 +1,90 @@
+ body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .tab_wrapper {
+      width: 800px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .send_btn{
+
+    background:black !important;
+    color:white !important;
+    border:none !important;
+}
+
+
+    /* Tabs */
+    .tab_header {
+      display: flex;
+      cursor: pointer;
+      background: #0073e6;
+    }
+    .tab_header div {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+    }
+    .tab_header div.active {
+      background: #005bb5;
+    }
+
+    /* Content */
+    .tab_content {
+      display: none;
+      padding: 20px;
+    }
+    .tab_content.active {
+      display: block;
+    }
+
+    /* Form Styling */
+    form {
+      margin-top: 10px;
+    }
+    .chat_box {
+      display: flex;
+      gap: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+    .send_btn {
+      padding: 10px 20px;
+      border: none;
+      background: #0073e6;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .send_btn:hover {
+      background: #005bb5;
+    }
+
+    #chat_message, #image_message {
+      margin-top: 15px;
+      min-height: 40px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    #image_message img {
+      max-width: 100%;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
