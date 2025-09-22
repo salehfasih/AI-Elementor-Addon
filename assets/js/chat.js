@@ -129,7 +129,20 @@ jQuery(window).on('elementor:init', function () {
             .then(res => res.blob())
             .then(blob => {
                 const imgUrl = URL.createObjectURL(blob);
-                $list.html(`<img src="${imgUrl}" alt="${userInput}" style="max-width:100%; border-radius:5px;">`);
+                // $list.html(`<img src="${imgUrl}" alt="${userInput}" style="max-width:100%; border-radius:5px;">`);
+                var html = `<img src="${imgUrl}" style="width:100%;" alt="${userInput}" style="max-width:100%; border-radius:5px;">`;
+                console.log(html);
+                var $textarea = jQuery('.elementor-control-editor .wp-editor-area');
+                    if ($textarea.length) {
+                        var editorId = $textarea.attr('id');
+                        console.log("Detected editor:", editorId);
+
+                        if (window.tinymce && tinymce.get(editorId)) {
+                            tinymce.get(editorId).setContent(html); // AI text replace
+                        } else {
+                            $textarea.val(html).trigger('input');
+                        }
+                    }
             })
             .catch(err => console.error(err));
             e.preventDefault();

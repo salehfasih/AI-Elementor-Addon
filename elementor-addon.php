@@ -46,6 +46,7 @@ add_action('wp_enqueue_scripts', function() {
 // Load JS also inside Elementor editor panel
 add_action('elementor/editor/after_enqueue_scripts', function(){
     wp_enqueue_script('ea-chat', EA_PLUGIN_URL . 'assets/js/chat.js', array('jquery'), EA_VERSION, true);
+    //  wp_enqueue_style('ea-style', EA_PLUGIN_URL . 'assets/css/chat.css', array(), EA_VERSION, 'all');
 });
 
 

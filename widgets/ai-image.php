@@ -140,14 +140,28 @@ class AI_Image_Widget extends \Elementor\Widget_Base {
         );
 
 
+		// $this->add_control(
+        // 'ai_suggestion_html',
+        //     [
+        //         'type' => Controls_Manager::RAW_HTML,
+        //         'raw' => '<div id="ai-suggestion-list" style="margin-top:5px;"></div>',
+        //         'content_classes' => 'ai-suggestion-list-wrapper',
+        //     ]
+        // );
+
 		$this->add_control(
-        'ai_suggestion_html',
-            [
-                'type' => Controls_Manager::RAW_HTML,
-                'raw' => '<div id="ai-suggestion-list" style="margin-top:5px;"></div>',
-                'content_classes' => 'ai-suggestion-list-wrapper',
-            ]
-        );
+			'editor',
+			[
+				'label' => 'Image Preview',
+				'type' => Controls_Manager::WYSIWYG,
+				'rows'  => 10,
+				'default'=> '',
+				'tinymce' => false,
+				'media_buttons' => false,
+				'quicktags' => false
+
+			]
+		);
 		
 
 		$this->add_control(
